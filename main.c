@@ -1,5 +1,6 @@
 
 #include "raylib.h"
+#include <stddef.h>
 
 typedef struct {
     Texture2D texture;
@@ -30,7 +31,8 @@ int main(void)
     const int screenHeight = 148*scale;
     InitWindow(screenWidth, screenHeight, "CMP3Player");
     SetTargetFPS(144);
-
+    
+    Font defont = LoadFont("GameCube2001.ttf");
     Texture2D Background, Bar, BarShadow, Close, Min, Pause, Prev, Skip, Settings, IconBG, Star;
     Background = LoadTexture("Background.png");
     Close = LoadTexture("Close.png");
@@ -74,8 +76,9 @@ int main(void)
         .bounds = {screenWidth*0.715f, screenHeight*0.780f, Skip.width*scale, Skip.height*scale}
     };
     
+    char status[] = "waiting...";
+    char current_song[] = "No playback";
     
-
 
     while (!WindowShouldClose() && !exitWindow) 
     {
@@ -98,7 +101,11 @@ int main(void)
         DrawTextureEx(Bar, (Vector2){ (screenWidth*0.15), screenHeight*0.870}, 0.0f, scale, WHITE);
         
         DrawTextureEx(IconBG, (Vector2){ (screenWidth*0.15), screenHeight*0.695}, 0.0f, scale, WHITE);
-            
+        
+        DrawTextEx(defont, status, (Vector2){ (float)screenWidth * 0.380f, (float)screenHeight * 0.685f }, 35.0f, 0.0f, WHITE);
+        DrawTextEx(defont, current_song, (Vector2){ (float)screenWidth * 0.380f, (float)screenHeight * 0.720f }, 37.0f, 0.0f, WHITE);
+        DrawTextEx(defont, "CMP3", (Vector2){ (float)screenWidth * 0.1925f, (float)screenHeight * 0.072f }, 70.0f, 0.0f, BLACK);
+        DrawTextEx(defont, "CMP3", (Vector2){ (float)screenWidth * 0.2f, (float)screenHeight * 0.070f }, 65.0f, 0.0f, WHITE);
 
             
 
