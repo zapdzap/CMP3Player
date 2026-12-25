@@ -23,9 +23,9 @@ bool ButtonPress(Button b)
 
 int main(void)
 {
-  //SetConfigFlags(FLAG_WINDOW_TRANSPARENT | FLAG_WINDOW_UNDECORATED);
+    SetConfigFlags(FLAG_WINDOW_TRANSPARENT | FLAG_WINDOW_UNDECORATED);
     bool exitWindow = false;
-    const float scale = 3.0f;
+    const float scale = 4.5f;
     const int screenWidth = 112*scale;
     const int screenHeight = 148*scale;
     InitWindow(screenWidth, screenHeight, "CMP3Player");
@@ -34,15 +34,47 @@ int main(void)
     Texture2D Background, Bar, BarShadow, Close, Min, Pause, Prev, Skip, Settings, IconBG, Star;
     Background = LoadTexture("Background.png");
     Close = LoadTexture("Close.png");
-    //Min = LoadTexture("Minimize.png");
-    //Settings = LoadTexture("Settings.png");
-    //Bar = LoadTexture("Bar.png");
-    //BarShadow = LoadTexture("BarShadow.png");
+    Min = LoadTexture("Minimize.png");
+    Settings = LoadTexture("Settings.png");
+    Bar = LoadTexture("Bar.png");
+    BarShadow = LoadTexture("BarShadow.png");
+    Prev = LoadTexture("PrevSong.png");
+    Pause = LoadTexture("PauseSong.png");
+    Skip = LoadTexture("SkipSong.png");
+    IconBG = LoadTexture("SongIconBG.png");
+    
     
     Button close = {
         .texture = Close,
         .bounds = {screenWidth*0.75f, screenHeight*0.085f, Close.width*scale, Close.height*scale}
     };
+    
+    Button min = {
+        .texture = Min,
+        .bounds = {screenWidth*0.63f, screenHeight*0.085f, Min.width*scale, Min.height*scale}
+    };
+    
+    Button settings = {
+        .texture = Settings,
+        .bounds = {screenWidth*0.51f, screenHeight*0.085f, Min.width*scale, Min.height*scale}
+    };
+    
+    Button prev = {
+        .texture = Prev,
+        .bounds = {screenWidth*0.375f, screenHeight*0.780f, Prev.width*scale, Prev.height*scale}
+    };
+    
+    Button pause = {
+        .texture = Pause,
+        .bounds = {screenWidth*0.5425f, screenHeight*0.780f, Pause.width*scale, Pause.height*scale}
+    };
+    
+    Button skip = {
+        .texture = Skip,
+        .bounds = {screenWidth*0.715f, screenHeight*0.780f, Skip.width*scale, Skip.height*scale}
+    };
+    
+    
 
 
     while (!WindowShouldClose() && !exitWindow) 
@@ -53,16 +85,19 @@ int main(void)
         ClearBackground(BLANK);
         DrawTextureEx(Background, (Vector2){ 0, 0 }, 0.0f, scale, WHITE);
         
+        //HEADER BAR
         if(ButtonPress(close)) exitWindow=true;
-        if(ButtonPress(close)) exitWindow=true;
+        if(ButtonPress(min)) MinimizeWindow();
+        if(ButtonPress(settings)) MinimizeWindow();
+        //PLAYBACK BUTTONS
+        if(ButtonPress(prev)) MinimizeWindow();
+        if(ButtonPress(pause)) MinimizeWindow();
+        if(ButtonPress(skip)) MinimizeWindow();
+    
+        DrawTextureEx(BarShadow, (Vector2){ (screenWidth*0.14), screenHeight*0.865}, 0.0f, scale, WHITE);
+        DrawTextureEx(Bar, (Vector2){ (screenWidth*0.15), screenHeight*0.870}, 0.0f, scale, WHITE);
         
-        
-        
-            //DrawTextureEx(Close, (Vector2){ screenWidth*0.75, screenHeight*0.085}, 0.0f, scale, WHITE);
-            //DrawTextureEx(Min, (Vector2){ screenWidth*0.63, screenHeight*0.085}, 0.0f, scale, WHITE);
-            //DrawTextureEx(Settings, (Vector2){ screenWidth*0.51, screenHeight*0.085}, 0.0f, scale, WHITE);
-            //DrawTextureEx(BarShadow, (Vector2){ (screenWidth*0.14), screenHeight*0.865}, 0.0f, scale, WHITE);
-            //DrawTextureEx(Bar, (Vector2){ (screenWidth*0.15), screenHeight*0.870}, 0.0f, scale, WHITE);
+        DrawTextureEx(IconBG, (Vector2){ (screenWidth*0.15), screenHeight*0.695}, 0.0f, scale, WHITE);
             
 
             
